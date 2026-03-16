@@ -12,8 +12,8 @@ domain_names = {
 # IAP configuration for dev (optional, can be disabled)
 enable_iap = false
 iap_allowed_users = [
-  "js@adk.build",
-  "js@xhelp.ai"
+  "YOUR_EMAIL@DOMAIN.COM",
+  "YOUR_EMAIL@DOMAIN.COM"
 ]
 
 # Development service configuration (minimal resources)

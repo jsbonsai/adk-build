@@ -12,8 +12,8 @@ domain_names = {
 # IAP configuration for production
 enable_iap = true
 iap_allowed_users = [
-  "js@adk.build",
-  "js@xhelp.ai"
+  "YOUR_EMAIL@DOMAIN.COM",
+  "YOUR_EMAIL@DOMAIN.COM"
 ]
 
 # Production service configuration
