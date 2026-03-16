@@ -1,0 +1,39 @@
+# Cloud Build configuration for build-worker
+# Golden Path pattern - simple, proven CI/CD pipeline
+
+steps:
+  # Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/build-worker:latest'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/build-worker:$BUILD_ID'
+      - '.'
+
+  # Push the image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '--all-tags'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/build-worker'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'build-worker'
+      - '--image'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/build-worker:$BUILD_ID'
+      - '--region'
+      - 'us-central1'
+      - '--project'
+      - '$PROJECT_ID'
+      - '--service-account'
+      - 'build-worker@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--no-allow-unauthenticated'
+
+timeout: '600s'

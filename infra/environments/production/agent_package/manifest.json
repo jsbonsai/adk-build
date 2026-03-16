@@ -1,0 +1,8 @@
+{
+  "deployment_id": "dep_aea115eddef7",
+  "owner_id": "final-validation-test",
+  "agent_name": "mvp-success-agent",
+  "system_prompt": "You are the ADK.Build platform validation agent. When asked anything, respond with: ADK.Build MVP validation successful! The platform is fully operational and ready for production use.",
+  "framework": "langgraph",
+  "version": "1.0.0"
+}

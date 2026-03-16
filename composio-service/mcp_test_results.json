@@ -1,0 +1,60 @@
+[
+  {
+    "toolkit": "github",
+    "status": "mcp_status_405",
+    "mcp_server_id": "31364d54-1de2-48e2-9d66-d624134c7ebb",
+    "mcp_url": "https://mcp.composio.dev/composio/server/31364d54-1de2-48e2-9d66-d624134c7ebb/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "slack",
+    "status": "mcp_status_405",
+    "mcp_server_id": "9fdaa531-549a-48b5-bf6e-d6396997f232",
+    "mcp_url": "https://mcp.composio.dev/composio/server/9fdaa531-549a-48b5-bf6e-d6396997f232/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "notion",
+    "status": "mcp_status_405",
+    "mcp_server_id": "cb23546c-689d-46cf-b8ee-ae3078ed75e3",
+    "mcp_url": "https://mcp.composio.dev/composio/server/cb23546c-689d-46cf-b8ee-ae3078ed75e3/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "gmail",
+    "status": "mcp_status_405",
+    "mcp_server_id": "8a92acbc-623f-42e4-b789-f79222e25d19",
+    "mcp_url": "https://mcp.composio.dev/composio/server/8a92acbc-623f-42e4-b789-f79222e25d19/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "googlecalendar",
+    "status": "mcp_status_405",
+    "mcp_server_id": "d8b311e4-76d5-4c28-a304-c20af92006a2",
+    "mcp_url": "https://mcp.composio.dev/composio/server/d8b311e4-76d5-4c28-a304-c20af92006a2/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "googledrive",
+    "status": "mcp_status_405",
+    "mcp_server_id": "d2ec1c35-ddae-4747-a163-9e05e8389325",
+    "mcp_url": "https://mcp.composio.dev/composio/server/d2ec1c35-ddae-4747-a163-9e05e8389325/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "linear",
+    "status": "mcp_status_405",
+    "mcp_server_id": "1b323c50-8d4a-4edd-b335-53bff35ea159",
+    "mcp_url": "https://mcp.composio.dev/composio/server/1b323c50-8d4a-4edd-b335-53bff35ea159/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "jira",
+    "status": "connection_failed"
+  },
+  {
+    "toolkit": "asana",
+    "status": "mcp_status_405",
+    "mcp_server_id": "d7930355-993b-46f7-9188-4f451fcdbf8b",
+    "mcp_url": "https://mcp.composio.dev/composio/server/d7930355-993b-46f7-9188-4f451fcdbf8b/mcp?useComposioHelperActions=true"
+  },
+  {
+    "toolkit": "trello",
+    "status": "mcp_status_405",
+    "mcp_server_id": "fb72e3eb-2893-44c2-bd0f-ee8471b17e06",
+    "mcp_url": "https://mcp.composio.dev/composio/server/fb72e3eb-2893-44c2-bd0f-ee8471b17e06/mcp?useComposioHelperActions=true"
+  }
+]

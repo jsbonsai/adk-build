@@ -1,0 +1,32 @@
+# Direct build configuration for helloworld-service
+# This file should be submitted from the service directory
+
+steps:
+  # Build the image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/helloworld:latest'
+      - '.'
+
+  # Push the image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/helloworld:latest'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    args:
+      - 'gcloud'
+      - 'run'
+      - 'deploy'
+      - 'helloworld-service'
+      - '--image=us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/helloworld:latest'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--port=8000'
+
+timeout: '600s'

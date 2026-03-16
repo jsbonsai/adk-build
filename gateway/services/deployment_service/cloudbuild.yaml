@@ -1,0 +1,39 @@
+# Cloud Build configuration for deployment-service
+# Golden Path pattern - simple, proven CI/CD pipeline
+
+steps:
+  # Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/deployment-service:latest'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/deployment-service:$BUILD_ID'
+      - '.'
+
+  # Push the image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '--all-tags'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/deployment-service'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'deployment-service'
+      - '--image'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/adk-build-gateway/deployment-service:$BUILD_ID'
+      - '--region'
+      - 'us-central1'
+      - '--project'
+      - '$PROJECT_ID'
+      - '--service-account'
+      - 'deployment-service@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--no-allow-unauthenticated'
+
+timeout: '600s'

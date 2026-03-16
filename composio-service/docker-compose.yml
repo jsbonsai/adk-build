@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  composio-service:
+    build: .
+    container_name: adk-composio-service
+    ports:
+      - "42069:42069"
+    environment:
+      - Composio_API_Key=${Composio_API_Key}
+      - Composio_Project_name=${Composio_Project_name:-ADK-Build}
+      - Composio_Project_ID=${Composio_Project_ID:-default}
+      - PORT=42069
+      - COMPOSIO_API_BASE_URL=https://backend.composio.dev/api/v3
+    volumes:
+      - ./data:/app/data  # Persist database
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:42069/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+  
+  # Optional: Frontend for testing
+  frontend:
+    image: nginx:alpine
+    container_name: adk-composio-frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend.html:/usr/share/nginx/html/index.html:ro
+    depends_on:
+      - composio-service
+    restart: unless-stopped

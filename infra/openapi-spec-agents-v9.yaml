@@ -1,0 +1,233 @@
+swagger: "2.0"
+info:
+  title: ADK Agents API Gateway
+  description: API Gateway for ADK.Build agent services with CORS support
+  version: "1.0.0"
+host: adk-agents-gateway-if84vov.uc.gateway.dev
+schemes:
+  - https
+produces:
+  - application/json
+consumes:
+  - application/json
+
+securityDefinitions:
+  api_key:
+    type: apiKey
+    name: x-api-key
+    in: header
+
+x-google-endpoints:
+  - name: adk-agents-gateway-if84vov.uc.gateway.dev
+    allowCors: true
+
+paths:
+  /api/v1/agents/generate:
+    post:
+      summary: Generate an ADK agent package
+      operationId: generateAgent
+      x-google-backend:
+        address: https://generator-service-47iouyjtvq-uc.a.run.app/generate
+        path_translation: CONSTANT_ADDRESS
+      security:
+        - api_key: []
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: Success
+          schema:
+            type: object
+        default:
+          description: Error
+          schema:
+            type: object
+    options:
+      summary: CORS preflight
+      operationId: corsGenerateAgent
+      x-google-backend:
+        address: https://generator-service-47iouyjtvq-uc.a.run.app/generate
+        path_translation: CONSTANT_ADDRESS
+      responses:
+        200:
+          description: Success
+          headers:
+            Access-Control-Allow-Origin:
+              type: string
+              default: "*"
+            Access-Control-Allow-Methods:
+              type: string
+              default: "GET, POST, OPTIONS"
+            Access-Control-Allow-Headers:
+              type: string
+              default: "Content-Type, x-api-key"
+
+  /api/v1/deploy:
+    post:
+      summary: Deploy an agent to Vertex AI
+      operationId: deployAgent
+      x-google-backend:
+        address: https://deployment-service-47iouyjtvq-uc.a.run.app/deploy
+        path_translation: CONSTANT_ADDRESS
+      security:
+        - api_key: []
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: Success
+          schema:
+            type: object
+        default:
+          description: Error
+          schema:
+            type: object
+    options:
+      summary: CORS preflight
+      operationId: corsDeployAgent
+      x-google-backend:
+        address: https://deployment-service-47iouyjtvq-uc.a.run.app/deploy
+        path_translation: CONSTANT_ADDRESS
+      responses:
+        200:
+          description: Success
+          headers:
+            Access-Control-Allow-Origin:
+              type: string
+              default: "*"
+            Access-Control-Allow-Methods:
+              type: string
+              default: "GET, POST, OPTIONS"
+            Access-Control-Allow-Headers:
+              type: string
+              default: "Content-Type, x-api-key"
+
+  /{owner_id}/{agent_name}/query:
+    post:
+      summary: Query a deployed agent
+      operationId: queryAgent
+      x-google-backend:
+        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      parameters:
+        - in: path
+          name: owner_id
+          type: string
+          required: true
+        - in: path
+          name: agent_name
+          type: string
+          required: true
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: Success
+          schema:
+            type: object
+        default:
+          description: Error
+          schema:
+            type: object
+    options:
+      summary: CORS preflight
+      operationId: corsQueryAgent
+      x-google-backend:
+        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      parameters:
+        - in: path
+          name: owner_id
+          type: string
+          required: true
+        - in: path
+          name: agent_name
+          type: string
+          required: true
+      responses:
+        200:
+          description: Success
+          headers:
+            Access-Control-Allow-Origin:
+              type: string
+              default: "*"
+            Access-Control-Allow-Methods:
+              type: string
+              default: "GET, POST, OPTIONS"
+            Access-Control-Allow-Headers:
+              type: string
+              default: "Content-Type, x-api-key"
+
+  /{owner_id}/{agent_name}/streamQuery:
+    post:
+      summary: Stream query to a deployed agent
+      operationId: streamQueryAgent
+      x-google-backend:
+        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      parameters:
+        - in: path
+          name: owner_id
+          type: string
+          required: true
+        - in: path
+          name: agent_name
+          type: string
+          required: true
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: Success
+          schema:
+            type: string
+        default:
+          description: Error
+          schema:
+            type: object
+    options:
+      summary: CORS preflight
+      operationId: corsStreamQueryAgent
+      x-google-backend:
+        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      parameters:
+        - in: path
+          name: owner_id
+          type: string
+          required: true
+        - in: path
+          name: agent_name
+          type: string
+          required: true
+      responses:
+        200:
+          description: Success
+          headers:
+            Access-Control-Allow-Origin:
+              type: string
+              default: "*"
+            Access-Control-Allow-Methods:
+              type: string
+              default: "GET, POST, OPTIONS"
+            Access-Control-Allow-Headers:
+              type: string
+              default: "Content-Type, x-api-key"

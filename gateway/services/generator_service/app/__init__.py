@@ -1,0 +1,1 @@
+"""ADK Generator Service API."""
