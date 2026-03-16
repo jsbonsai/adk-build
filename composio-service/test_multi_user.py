@@ -12,7 +12,7 @@ from typing import Dict, List
 
 # Configuration
 SERVICE_URL = "http://localhost:42069"  # Change to production URL if needed
-# SERVICE_URL = "https://composio-service-40102739311.us-central1.run.app"
+# SERVICE_URL = "YOUR_COMPOSIO_SERVICE_URL"
 
 # Test users - each should have completely separate MCP servers
 TEST_USERS = [

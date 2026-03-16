@@ -5,7 +5,7 @@ echo "============================================================"
 echo "SHEETY-VICTORY AGENT TEST - HTTP TRANSPORT"
 echo "============================================================"
 echo ""
-echo "Service: https://generator-service-47iouyjtvq-uc.a.run.app"
+echo "Service: YOUR_GENERATOR_SERVICE_URL"
 echo "Revision: generator-service-00042-qsx"
 echo ""
 
@@ -26,7 +26,7 @@ cat > sheety_victory.json << EOF
 EOF
 
 echo "🚀 Generating sheety-victory agent with HTTP transport..."
-response=$(curl -X POST "https://generator-service-47iouyjtvq-uc.a.run.app/api/v1/agents/generate" \
+response=$(curl -X POST "YOUR_GENERATOR_SERVICE_URL/api/v1/agents/generate" \
   -H "Content-Type: application/json" \
   -d @sheety_victory.json \
   2>/dev/null)

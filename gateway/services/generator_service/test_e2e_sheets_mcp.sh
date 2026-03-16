@@ -7,7 +7,7 @@ echo "============================================================"
 echo ""
 
 # Service URL
-SERVICE_URL="https://generator-service-47iouyjtvq-uc.a.run.app"
+SERVICE_URL="YOUR_GENERATOR_SERVICE_URL"
 
 # Test data
 OWNER_ID="test_user_e2e"

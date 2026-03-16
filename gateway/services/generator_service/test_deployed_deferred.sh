@@ -5,7 +5,7 @@ echo "============================================================"
 echo "DEFERRED INITIALIZATION DEPLOYMENT TEST"
 echo "============================================================"
 echo ""
-echo "Service: https://generator-service-47iouyjtvq-uc.a.run.app"
+echo "Service: YOUR_GENERATOR_SERVICE_URL"
 echo "Revision: generator-service-00039-94h"
 echo ""
 
@@ -26,7 +26,7 @@ cat > deferred_test.json << EOF
 EOF
 
 echo "🚀 Sending request to test deferred initialization..."
-response=$(curl -X POST "https://generator-service-47iouyjtvq-uc.a.run.app/api/v1/agents/generate" \
+response=$(curl -X POST "YOUR_GENERATOR_SERVICE_URL/api/v1/agents/generate" \
   -H "Content-Type: application/json" \
   -d @deferred_test.json \
   2>/dev/null)

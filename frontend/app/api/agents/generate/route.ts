@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
 
     // Call generator service directly
     // TODO: Switch to https://api.adk.build when ready
-    const generatorUrl = process.env.AGENT_GENERATOR_URL || process.env.API_BASE_URL || 'https://agent-generator-service-506565706495.us-central1.run.app'
+    const generatorUrl = process.env.AGENT_GENERATOR_URL || process.env.API_BASE_URL || 'YOUR_GENERATOR_SERVICE_URL'
     const generatorApiKey = process.env.GENERATOR_API_KEY || process.env.ADK_API_KEY
     
     if (!generatorApiKey) {

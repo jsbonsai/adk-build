@@ -5,7 +5,7 @@ echo "============================================================"
 echo "FINAL DEPLOYMENT TEST - PICKLE BUG WORKAROUND"
 echo "============================================================"
 echo ""
-echo "Service: https://generator-service-47iouyjtvq-uc.a.run.app"
+echo "Service: https://generator-service-REDACTED-uc.a.run.app"
 echo "Revision: generator-service-00041-2q2"
 echo ""
 
@@ -26,7 +26,7 @@ cat > final_test.json << EOF
 EOF
 
 echo "🚀 Generating agent with MCP tools and pickle workaround..."
-response=$(curl -X POST "https://generator-service-47iouyjtvq-uc.a.run.app/api/v1/agents/generate" \
+response=$(curl -X POST "https://generator-service-REDACTED-uc.a.run.app/api/v1/agents/generate" \
   -H "Content-Type: application/json" \
   -d @final_test.json \
   2>/dev/null)

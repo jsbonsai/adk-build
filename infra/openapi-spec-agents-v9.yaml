@@ -27,7 +27,7 @@ paths:
       summary: Generate an ADK agent package
       operationId: generateAgent
       x-google-backend:
-        address: https://generator-service-47iouyjtvq-uc.a.run.app/generate
+        address: https://generator-service-REDACTED-uc.a.run.app/generate
         path_translation: CONSTANT_ADDRESS
       security:
         - api_key: []
@@ -50,7 +50,7 @@ paths:
       summary: CORS preflight
       operationId: corsGenerateAgent
       x-google-backend:
-        address: https://generator-service-47iouyjtvq-uc.a.run.app/generate
+        address: https://generator-service-REDACTED-uc.a.run.app/generate
         path_translation: CONSTANT_ADDRESS
       responses:
         200:
@@ -71,7 +71,7 @@ paths:
       summary: Deploy an agent to Vertex AI
       operationId: deployAgent
       x-google-backend:
-        address: https://deployment-service-47iouyjtvq-uc.a.run.app/deploy
+        address: https://deployment-service-REDACTED-uc.a.run.app/deploy
         path_translation: CONSTANT_ADDRESS
       security:
         - api_key: []
@@ -94,7 +94,7 @@ paths:
       summary: CORS preflight
       operationId: corsDeployAgent
       x-google-backend:
-        address: https://deployment-service-47iouyjtvq-uc.a.run.app/deploy
+        address: https://deployment-service-REDACTED-uc.a.run.app/deploy
         path_translation: CONSTANT_ADDRESS
       responses:
         200:
@@ -115,7 +115,7 @@ paths:
       summary: Query a deployed agent
       operationId: queryAgent
       x-google-backend:
-        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        address: https://proxy-service-REDACTED-uc.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -146,7 +146,7 @@ paths:
       summary: CORS preflight
       operationId: corsQueryAgent
       x-google-backend:
-        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        address: https://proxy-service-REDACTED-uc.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       parameters:
         - in: path
@@ -176,7 +176,7 @@ paths:
       summary: Stream query to a deployed agent
       operationId: streamQueryAgent
       x-google-backend:
-        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        address: https://proxy-service-REDACTED-uc.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -207,7 +207,7 @@ paths:
       summary: CORS preflight
       operationId: corsStreamQueryAgent
       x-google-backend:
-        address: https://proxy-service-47iouyjtvq-uc.a.run.app
+        address: https://proxy-service-REDACTED-uc.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       parameters:
         - in: path

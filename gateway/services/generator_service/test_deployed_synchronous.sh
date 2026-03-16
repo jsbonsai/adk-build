@@ -5,7 +5,7 @@ echo "============================================================"
 echo "CANONICAL SYNCHRONOUS PATTERN DEPLOYMENT TEST"
 echo "============================================================"
 echo ""
-echo "Service: https://generator-service-47iouyjtvq-uc.a.run.app"
+echo "Service: YOUR_GENERATOR_SERVICE_URL"
 echo "Revision: generator-service-00040-rbc"
 echo ""
 
@@ -26,7 +26,7 @@ cat > sync_test.json << EOF
 EOF
 
 echo "🚀 Sending request to test canonical synchronous pattern..."
-response=$(curl -X POST "https://generator-service-47iouyjtvq-uc.a.run.app/api/v1/agents/generate" \
+response=$(curl -X POST "YOUR_GENERATOR_SERVICE_URL/api/v1/agents/generate" \
   -H "Content-Type: application/json" \
   -d @sync_test.json \
   2>/dev/null)
