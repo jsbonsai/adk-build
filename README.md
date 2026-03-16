@@ -12,6 +12,20 @@ You supply a name, a system prompt, and pick the tools you want. ADK.Build handl
 
 ---
 
+## What's Real in This Repo
+
+This monorepo was consolidated from multiple private working repositories that were developed and iterated on throughout 2025. The git history here doesn't reflect the full development timeline — it reflects the consolidation. What was real:
+
+- All four backend microservices were deployed and running on GCP Cloud Run in production
+- The frontend was live at `www.adk.build` with Clerk authentication and real user flows
+- The Composio OAuth bridge was handling real tool connections
+- Agents were being generated, packaged to GCS, and deployed to Vertex AI Agent Engine
+- The proxy was routing live traffic to deployed agents under `agent.adk.build`
+
+This is preserved as a complete architecture and implementation reference, not a README-only artifact.
+
+---
+
 ## The Problem It Solved
 
 Google ADK gives you powerful primitives for building AI agents. But to go from "idea" to "running agent with real tools on real infrastructure," a developer would need to:
@@ -203,9 +217,27 @@ The ZIP download option was the equivalent of Vercel's build output — a fully 
 
 This project was **built and running in production in 2025**.
 
-It was deprecated when Google ADK underwent significant API changes that broke the core packaging and deployment pipeline — the way agents were structured, deployed to Vertex AI, and queried changed enough that the generator's output stopped being compatible. Updating it would have meant essentially rebuilding the generator from scratch for the new API shape.
+I ran it until the GCP bills outpaced what I could sustain as a solo project — Vertex AI, Cloud Run, Cloud Tasks, and a Global Load Balancer add up fast. That's the honest reason development slowed before the final deprecation trigger arrived.
+
+That trigger was Google ADK undergoing significant API changes that broke the core packaging and deployment pipeline — the way agents were structured, deployed to Vertex AI, and queried changed enough that the generator's output stopped being compatible. Updating it would have meant essentially rebuilding the generator from scratch against the new API shape, which wasn't a bet worth making solo with no revenue.
 
 Rather than let it quietly rot in private repos, I'm preserving it here as a complete record of what was built. The architecture, the patterns, and the product thinking are all still valid — the specific ADK API calls are what aged.
+
+---
+
+## What I'd Do Differently
+
+Building this taught me things I couldn't have learned any other way. With that context:
+
+**Decouple the generator from the ADK version.** The reason it broke was tight coupling between the generator's output and ADK's internal packaging API. I'd build the generator as a pure template engine — take a spec in, emit idiomatic Python out — so that when ADK's deployment API changes, only the templates need updating, not the whole pipeline.
+
+**Framework lock-in is a real cost.** I learned that you don't actually need a framework if you're comfortable making direct API calls to your LLM provider. You can build almost anything with raw API calls and enough persistence. Frameworks accelerate the first 70% and sometimes constrain the last 30%. I'd be more deliberate upfront about where the framework boundary ends and where I'm responsible for the glue.
+
+**Instrument cloud costs from day one.** GCP's billing visibility is delayed and fragmented across services. I was flying blind on spend until the bill landed. I'd set up budget alerts and per-service cost attribution before writing the first line of application code.
+
+**Stream deployment status over WebSocket from the start.** Polling Firestore for deployment status worked but felt janky. It was always on the roadmap to replace with WebSocket streaming — I'd just start there.
+
+**Validate the auth-baking story end-to-end earlier.** The tool carousel and OAuth capture were built with confidence, but the "baked auth survives export to ZIP and runs locally" guarantee needed more rigorous testing earlier in the process.
 
 ---
 
