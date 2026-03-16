@@ -41,3 +41,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# SQLite WAL sidecars
+*.db-shm
+*.db-wal
