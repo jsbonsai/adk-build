@@ -181,6 +181,23 @@ adk-build/
 └── infra-v2/           # Terraform IaC v2 — 3-branch strategy (dev/staging/prod)
 ```
 
+### Component Documentation
+
+Each component has its own README covering setup, architecture decisions, and implementation details:
+
+| Component | README | What's covered |
+|---|---|---|
+| **Gateway** | [gateway/README.md](gateway/README.md) | Service overview, API contracts, deployment status, MCP tool integration |
+| ↳ GeneratorService | [gateway/services/generator_service/README.md](gateway/services/generator_service/README.md) | Agent package generation, MCP transport handling, export formats |
+| ↳ DeploymentService | [gateway/services/deployment_service/README.md](gateway/services/deployment_service/README.md) | Deployment orchestration, Cloud Tasks queueing, Firestore state |
+| ↳ BuildWorker | [gateway/services/build_worker/README.md](gateway/services/build_worker/README.md) | Vertex AI deployment, ADK runtime injection, async job handling |
+| ↳ ProxyService | [gateway/services/proxy_service/README.md](gateway/services/proxy_service/README.md) | Agent routing, live endpoint resolution, SSE streaming |
+| **Composio Service** | [composio-service/README.md](composio-service/README.md) | OAuth flow, MCP URL generation, per-user tool isolation |
+| **Frontend (v1)** | [frontend/README.md](frontend/README.md) | Clerk auth, agent creation wizard, glass UI, deployment flow |
+| **Frontend (v2)** | [frontend-full/README.md](frontend-full/README.md) | IAP/BFF pattern, Cloud Run deployment, server-side auth |
+| **Infra v1** | [infra/README.md](infra/README.md) | GCP architecture, Global LB, IAP, Cloud Run modules |
+| **Infra v2** | [infra-v2/README.md](infra-v2/README.md) | 3-branch Terraform strategy, dev/staging/prod environments |
+
 ---
 
 ## The "Vercel for AI Agents" Positioning
