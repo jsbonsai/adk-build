@@ -236,9 +236,11 @@ This project was **built and running in production in 2025**.
 
 I ran it until the GCP bills outpaced what I could sustain as a solo project — Vertex AI, Cloud Run, Cloud Tasks, and a Global Load Balancer add up fast. That's the honest reason development slowed before the final deprecation trigger arrived.
 
-That trigger was Google ADK undergoing significant API changes that broke the core packaging and deployment pipeline — the way agents were structured, deployed to Vertex AI, and queried changed enough that the generator's output stopped being compatible. Updating it would have meant essentially rebuilding the generator from scratch against the new API shape, which wasn't a bet worth making solo with no revenue.
+That trigger was a combination of two upstream breaking changes hitting at the same time: the Google ADK framework itself shipped a version with breaking changes to how agents were packaged and deployed, and Composio simultaneously had breaking changes to its MCP integration layer. Either one alone would have been a manageable fix. Both together, with no revenue and no pressing reason to keep the infrastructure running, made continuing a bad bet.
 
-Rather than let it quietly rot in private repos, I'm preserving it here as a complete record of what was built. The architecture, the patterns, and the product thinking are all still valid — the specific ADK API calls are what aged.
+To be clear — this wasn't a fundamental flaw in the approach. It was a framework dependency problem. The underlying Google APIs didn't change. ADK as a framework did, and Composio's integration surface did. If I'd decoupled the generator more aggressively from ADK's internals (which I noted in the retrospective above), the blast radius would have been smaller. That's the real lesson.
+
+Rather than let it quietly rot in private repos, I'm preserving it here as a complete record of what was built. The architecture, the patterns, and the product thinking are all still valid — specific framework API calls are what aged.
 
 ---
 
