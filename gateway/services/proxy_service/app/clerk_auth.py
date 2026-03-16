@@ -17,8 +17,8 @@ from clerk_backend_api import Clerk
 logger = logging.getLogger(__name__)
 
 # Initialize Clerk client
-CLERK_SECRET_KEY = os.getenv("CLERK_SECRET_KEY", "sk_test_ljIS9PnwtUpcV0898Ky4SMNSfKDbI2aMfgSHvsPdV3")
-CLERK_PUBLISHABLE_KEY = os.getenv("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "pk_test_YWJvdmUtY293YmlyZC00OC5jbGVyay5hY2NvdW50cy5kZXYk")
+CLERK_SECRET_KEY = os.getenv("CLERK_SECRET_KEY", "REDACTED_CLERK_SECRET_KEY")
+CLERK_PUBLISHABLE_KEY = os.getenv("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "REDACTED_CLERK_PUBLISHABLE_KEY")
 
 # Initialize Clerk SDK
 clerk = Clerk(bearer_auth=CLERK_SECRET_KEY)

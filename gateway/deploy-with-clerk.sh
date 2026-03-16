@@ -5,8 +5,8 @@ echo "🔐 Deploying all services with Clerk authentication..."
 echo ""
 
 # Clerk credentials (from your development environment)
-CLERK_SECRET_KEY="sk_test_ljIS9PnwtUpcV0898Ky4SMNSfKDbI2aMfgSHvsPdV3"
-CLERK_PUBLISHABLE_KEY="pk_test_YWJvdmUtY293YmlyZC00OC5jbGVyay5hY2NvdW50cy5kZXYk"
+CLERK_SECRET_KEY="REDACTED_CLERK_SECRET_KEY"
+CLERK_PUBLISHABLE_KEY="REDACTED_CLERK_PUBLISHABLE_KEY"
 
 # Services to deploy
 SERVICES=(
